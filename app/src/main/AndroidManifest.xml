@@ -4,9 +4,8 @@
 
     <application
         android:allowBackup="true"
-        android:label="DayFlow"
-        android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:label="Study Tracker"
+        android:supportsRtl="true">
 
         <activity
             android:name=".MainActivity"

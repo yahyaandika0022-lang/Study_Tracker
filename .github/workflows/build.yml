@@ -37,6 +37,21 @@ jobs:
           ls -la "$GITHUB_WORKSPACE"
           test -f "$GITHUB_WORKSPACE/settings.gradle.kts"
 
+      - name: Validate Android Manifest
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          path = "app/src/main/AndroidManifest.xml"
+
+          try:
+              ET.parse(path)
+              print("MANIFEST XML VALID")
+          except ET.ParseError as e:
+              print("MANIFEST XML ERROR:", e)
+              raise
+          PY
+
       - name: Build APK
         run: gradle --project-dir "$GITHUB_WORKSPACE" assembleDebug
 

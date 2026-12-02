@@ -20,6 +20,17 @@ android {
     buildFeatures {
         compose = true
     }
+
+    // Samakan target Java ke versi 17
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // Samakan target Kotlin ke versi 17
+    kotlinOptions {
+        jvmTarget = "17"
+    }
 }
 
 dependencies {
